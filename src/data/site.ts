@@ -28,7 +28,7 @@ export const site = {
     role: "Senior Data & AI Engineer · Tech Lead · Platform & AI",
     location: "Istanbul, Türkiye",
     availability: "Open to Remote",
-    currentCompany: "Vendoroo",
+    currentCompany: "Databurst",
     email: "mostafa.ghadimi76@gmail.com",
     phone: "+98 912 072 7175",
     github: "mostafaghadimi",

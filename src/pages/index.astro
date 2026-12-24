@@ -8,6 +8,7 @@ import { site } from "~/data/site";
 
 /* The whole page is a summary: the full detail lives in resume.pdf. */
 const career = [
+  { years: "now", company: "Databurst", role: "Building the agentic data platform", stage: "now" },
   { years: "2025 — 26", company: "Vendoroo", role: "Senior AI Engineer", stage: "agent" },
   { years: "2024 — 25", company: "SnappPay", role: "Data Engineering Tech Specialist", stage: "serve" },
   { years: "2024 — 25", company: "IRITCO", role: "Senior Data Consultant", stage: "store" },
@@ -102,19 +103,25 @@ const links = [
         </p>
       </section>
 
-      <!-- Latest role -->
+      <!-- What I'm building now -->
       <section class="card latest" data-reveal style="transition-delay:160ms">
-        <p class="eyebrow">latest</p>
-        <p class="font-display text-[1.9rem] leading-none mt-3">Vendoroo</p>
+        <p class="eyebrow">now building</p>
+        <a
+          href="https://databurst.ir"
+          target="_blank"
+          rel="noopener"
+          class="font-display text-[1.9rem] leading-none mt-3 self-start hover:text-[var(--accent)] transition-colors"
+        >Databurst <span aria-hidden="true">↗</span></a>
         <p class="mt-2 text-sm text-[var(--fg-muted)] leading-relaxed">
-          A LangGraph maintenance-triage agent that has handled
-          <span class="text-[var(--fg)] font-semibold">millions of tenant messages</span>.
+          The agentic data platform. Connect your sources once, ask in plain
+          words, and
+          <span class="text-[var(--fg)] font-semibold">see where every number came from</span>.
         </p>
         <div class="chat" aria-hidden="true">
-          <p class="bubble in">Kitchen sink is leaking again</p>
+          <p class="bubble in">Why did sign-ups drop last week?</p>
           <div class="out">
             <p class="bubble typing"><i></i><i></i><i></i></p>
-            <p class="bubble reply">Plumber booked, tomorrow 9am.</p>
+            <p class="bubble reply">Your Meta campaign paused on Tuesday. −12%.</p>
           </div>
         </div>
       </section>
@@ -140,7 +147,7 @@ const links = [
           {
             career.map((c) => (
               <li>
-                <span class="chip" style={`--c: var(--stage-${c.stage})`} aria-hidden="true" />
+                <span class="chip" style={`--c: var(--stage-${c.stage}, var(--pop))`} aria-hidden="true" />
                 <span class="min-w-0">
                   <span class="block font-display text-[1.15rem] leading-tight">{c.company}</span>
                   <span class="block text-[13px] text-[var(--fg-muted)] truncate">{c.role}</span>
