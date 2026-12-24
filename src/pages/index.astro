@@ -55,14 +55,14 @@ const schools = [
 ];
 
 const stack = [
-  "Kafka",
-  "ClickHouse",
-  "dbt",
-  "Airflow",
-  "Kubernetes",
-  "LangGraph",
-  "LangSmith",
-  "Python",
+  ["Kafka", "apachekafka"],
+  ["ClickHouse", "clickhouse"],
+  ["dbt", "dbt"],
+  ["Airflow", "apacheairflow"],
+  ["Kubernetes", "kubernetes"],
+  ["LangGraph", "langgraph"],
+  ["LangSmith", "langchain"],
+  ["Python", "python"],
 ];
 
 const links = [
@@ -97,6 +97,8 @@ const links = [
         >◐</button>
       </span>
     </header>
+
+    <div class="progress" aria-hidden="true"></div>
 
     <main id="main" class="bento">
       <!-- Intro -->
@@ -211,15 +213,27 @@ const links = [
       </section>
 
       <!-- Stack -->
-      <section class="card third" data-reveal>
+      <section class="card stack" data-reveal>
         <p class="eyebrow">daily stack</p>
-        <ul class="mt-4 flex flex-wrap gap-2">
-          {stack.map((s) => <li class="tag">{s}</li>)}
-        </ul>
+        <div class="marquee">
+          {/* the list is rendered twice so the loop has no seam */}
+          <ul class="marquee-track">
+            {
+              [0, 1].flatMap((copy) =>
+                stack.map(([name, icon]) => (
+                  <li aria-hidden={copy ? "true" : undefined}>
+                    <span class="tool-icon" style={`--icon:url(/logos/stack/${icon}.svg)`} />
+                    {name}
+                  </li>
+                )),
+              )
+            }
+          </ul>
+        </div>
       </section>
 
       <!-- Education -->
-      <section class="card third" data-reveal style="transition-delay:80ms">
+      <section class="card half" data-reveal style="transition-delay:80ms">
         <p class="eyebrow">education</p>
         <ul class="mt-4 grid gap-4">
           {
@@ -239,7 +253,7 @@ const links = [
       </section>
 
       <!-- Contact -->
-      <section id="contact" class="card third contact" data-reveal style="transition-delay:160ms">
+      <section id="contact" class="card half contact" data-reveal style="transition-delay:160ms">
         <p class="eyebrow">contact</p>
         <a href={`mailto:${site.author.email}`} class="font-display hello">
           Say hello <span aria-hidden="true">→</span>
@@ -319,15 +333,6 @@ const links = [
     wrap.addEventListener("pointerleave", start);
     start();
   })();
-
-  /* Cursor spotlight: each card lights up where the pointer is. */
-  document.querySelectorAll(".card").forEach(function (card) {
-    card.addEventListener("pointermove", function (e) {
-      var r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", e.clientX - r.left + "px");
-      card.style.setProperty("--my", e.clientY - r.top + "px");
-    });
-  });
 </script>
 
 <style>
@@ -368,8 +373,11 @@ const links = [
     .career {
       grid-column: span 12;
     }
-    .third {
-      grid-column: span 4;
+    .stack {
+      grid-column: span 12;
+    }
+    .half {
+      grid-column: span 6;
     }
   }
 
@@ -385,31 +393,70 @@ const links = [
     background: var(--bg-elevated);
     color: var(--fg);
   }
-  .card:hover {
-    border-color: var(--rule-strong);
-  }
-  .card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      26rem circle at var(--mx, 50%) var(--my, 50%),
-      color-mix(in srgb, var(--c, var(--fg)) 6%, transparent),
-      transparent 60%
-    );
-    opacity: 0;
-    transition: opacity 300ms;
-    pointer-events: none;
-  }
-  .card:hover::before {
-    opacity: 1;
-  }
   @media (min-width: 900px) {
     .card {
       padding: 1.75rem;
     }
     .intro {
       padding: 2.5rem;
+    }
+  }
+
+  /* ---- daily stack: one slow, endless row ---- */
+  .marquee {
+    margin: 1.25rem -1.5rem 0;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 32s linear infinite;
+  }
+  .marquee-track li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding-right: 3rem;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .tool-icon {
+    width: 1.6rem;
+    height: 1.6rem;
+    background: var(--fg-muted);
+    mask: var(--icon) center / contain no-repeat;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
+  }
+
+  /* ---- reading progress (browsers without scroll timelines just skip it) ---- */
+  @supports (animation-timeline: scroll()) {
+    .progress {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 50;
+      height: 3px;
+      background: var(--accent);
+      transform-origin: left;
+      animation: progress linear both;
+      animation-timeline: scroll();
+    }
+    @keyframes progress {
+      from {
+        transform: scaleX(0);
+      }
     }
   }
 
@@ -486,12 +533,6 @@ const links = [
     background: var(--pop);
     color: var(--pop-ink);
     justify-content: space-between;
-  }
-  .pop:hover {
-    border-color: var(--pop);
-  }
-  .pop::before {
-    display: none;
   }
   .big {
     font-size: clamp(4rem, 9vw, 6rem);
