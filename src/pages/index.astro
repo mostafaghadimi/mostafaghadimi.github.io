@@ -1,30 +1,603 @@
 ---
 import BaseLayout from "~/layouts/BaseLayout.astro";
-import PipelineRail from "~/components/PipelineRail.astro";
 import StreamingBackground from "~/components/StreamingBackground.astro";
-import Hero from "~/components/Hero.astro";
-import About from "~/components/About.astro";
-import ExperienceTimeline from "~/components/ExperienceTimeline.astro";
-import FeaturedCaseStudies from "~/components/FeaturedCaseStudies.astro";
-import OpenSourceGrid from "~/components/OpenSourceGrid.astro";
-import Skills from "~/components/Skills.astro";
-import EducationAwards from "~/components/EducationAwards.astro";
-import Contact from "~/components/Contact.astro";
+import PipelineDiagram from "~/components/PipelineDiagram.astro";
+import Container from "~/components/Container.astro";
 import Footer from "~/components/Footer.astro";
+import { site } from "~/data/site";
+
+/* The whole page is a summary: the full detail lives in resume.pdf. */
+const career = [
+  { years: "2025 — 26", company: "Vendoroo", role: "Senior AI Engineer", stage: "agent" },
+  { years: "2024 — 25", company: "SnappPay", role: "Data Engineering Tech Specialist", stage: "serve" },
+  { years: "2024 — 25", company: "IRITCO", role: "Senior Data Consultant", stage: "store" },
+  { years: "2023 — 24", company: "Mofid Securities", role: "Data Architect", stage: "source" },
+  { years: "2023 — 24", company: "Offerland", role: "Cloud Engineer", stage: "sink" },
+  { years: "2021 — 23", company: "Digikala", role: "Senior Data Engineer", stage: "stream" },
+];
+
+const numbers = [
+  { value: "10×", label: "faster OLAP on billions of rows", where: "Digikala", stage: "store" },
+  { value: "−40%", label: "off the AWS bill", where: "Offerland", stage: "sink" },
+  { value: "1,000+", label: "property managers served", where: "Vendoroo", stage: "agent" },
+  { value: "1 cmd", label: "to provision a cluster, was days", where: "SnappPay", stage: "stream" },
+];
+
+const stack = [
+  "Kafka",
+  "ClickHouse",
+  "dbt",
+  "Airflow",
+  "Kubernetes",
+  "LangGraph",
+  "LangSmith",
+  "Python",
+];
+
+const links = [
+  { label: "GitHub", href: `https://github.com/${site.author.github}` },
+  { label: "LinkedIn", href: `https://www.linkedin.com/in/${site.author.linkedin}/` },
+  { label: "Telegram", href: `https://t.me/${site.author.telegram}` },
+];
 ---
 
 <BaseLayout>
   <StreamingBackground />
-  <PipelineRail />
-  <main id="main" class="lg:pl-[14rem] pt-12 lg:pt-0">
-    <Hero />
-    <About />
-    <ExperienceTimeline />
-    <FeaturedCaseStudies />
-    <OpenSourceGrid />
-    <Skills />
-    <EducationAwards />
-    <Contact />
-    <Footer />
-  </main>
+
+  <Container wide>
+    <header class="flex items-center justify-between pt-[max(1.25rem,env(safe-area-inset-top))] pb-5">
+      <span class="inline-flex items-center gap-2.5">
+        <span class="logo" aria-hidden="true">MG</span>
+        <span class="text-sm font-semibold text-[var(--fg)]">{site.author.name}</span>
+      </span>
+      <span class="flex items-center gap-1 font-mono text-xs">
+        <a
+          href="/resume.pdf"
+          target="_blank"
+          rel="noopener"
+          download
+          class="px-2 py-2 text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors"
+        >resume.pdf</a>
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle theme"
+          class="h-8 w-8 text-base text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors"
+        >◐</button>
+      </span>
+    </header>
+
+    <main id="main" class="bento">
+      <!-- Intro -->
+      <section class="card intro" data-reveal>
+        <p class="pill">
+          <span class="dot-pulse" aria-hidden="true"></span>
+          open to senior roles · Istanbul · remote
+        </p>
+        <h1 class="font-display headline">
+          I build <span class="mark">pipelines</span> and the
+          <span class="mark mark-outline">agents</span> they feed.
+        </h1>
+        <p class="mt-6 max-w-lg text-[1.05rem] text-[var(--fg-muted)] leading-[1.6]">
+          Senior Data &amp; AI Engineer. I write the boring parts
+          (partitioning, retries, schema drift) so dashboards, models and
+          agents can ship without fear.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={`mailto:${site.author.email}`} class="btn btn-pop">Get in touch</a>
+          <a href="/resume.pdf" target="_blank" rel="noopener" download class="btn">resume.pdf</a>
+        </div>
+      </section>
+
+      <!-- Years -->
+      <section class="card pop years" data-reveal style="transition-delay:80ms">
+        <div class="flex items-end justify-between gap-6">
+          <p class="font-display big">7+</p>
+          <div class="bars" aria-hidden="true">
+            {[0, 1, 2, 3, 4, 5, 6].map((i) => <span style={`--i:${i}`} />)}
+          </div>
+        </div>
+        <p class="text-[15px] font-medium leading-snug">
+          years shipping data platforms and AI agents to production
+        </p>
+      </section>
+
+      <!-- Latest role -->
+      <section class="card latest" data-reveal style="transition-delay:160ms">
+        <p class="eyebrow">latest</p>
+        <p class="font-display text-[1.9rem] leading-none mt-3">Vendoroo</p>
+        <p class="mt-2 text-sm text-[var(--fg-muted)] leading-relaxed">
+          A LangGraph maintenance-triage agent that has handled
+          <span class="text-[var(--fg)] font-semibold">millions of tenant messages</span>.
+        </p>
+        <div class="chat" aria-hidden="true">
+          <p class="bubble in">Kitchen sink is leaking again</p>
+          <div class="out">
+            <p class="bubble typing"><i></i><i></i><i></i></p>
+            <p class="bubble reply">Plumber booked, tomorrow 9am.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- What I do, animated -->
+      <section class="card flow" data-reveal>
+        <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 mb-2">
+          <h2 class="font-display text-[1.5rem] leading-tight">What I do, running live</h2>
+          <p class="eyebrow inline-flex items-center gap-2">
+            <span class="dot-pulse" aria-hidden="true"></span>
+            <span><span id="ticker" class="text-[var(--fg)] tabular-nums">0</span> events since you opened this page</span>
+          </p>
+        </div>
+        <div class="flow-scroll">
+          <div class="flow-inner"><PipelineDiagram /></div>
+        </div>
+      </section>
+
+      <!-- Career -->
+      <section class="card career" data-reveal>
+        <p class="eyebrow">the path so far</p>
+        <ol class="mt-4">
+          {
+            career.map((c) => (
+              <li>
+                <span class="chip" style={`--c: var(--stage-${c.stage})`} aria-hidden="true" />
+                <span class="min-w-0">
+                  <span class="block font-display text-[1.15rem] leading-tight">{c.company}</span>
+                  <span class="block text-[13px] text-[var(--fg-muted)] truncate">{c.role}</span>
+                </span>
+                <span class="font-mono text-[11px] text-[var(--fg-subtle)] tabular-nums whitespace-nowrap">{c.years}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <!-- Four results -->
+      <div class="numbers">
+        {
+          numbers.map((n, i) => (
+            <section
+              class="card tint"
+              style={`--c: var(--stage-${n.stage}); transition-delay:${i * 70}ms`}
+              data-reveal
+            >
+              <p class="font-display value">{n.value}</p>
+              <p class="mt-2 text-[13px] text-[var(--fg-muted)] leading-snug">{n.label}</p>
+              <p class="mt-auto pt-3 font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--fg-subtle)]">{n.where}</p>
+            </section>
+          ))
+        }
+      </div>
+
+      <!-- Stack -->
+      <section class="card third" data-reveal>
+        <p class="eyebrow">daily stack</p>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {stack.map((s) => <li class="tag">{s}</li>)}
+        </ul>
+      </section>
+
+      <!-- Education -->
+      <section class="card third" data-reveal style="transition-delay:80ms">
+        <p class="eyebrow">education</p>
+        <p class="mt-4 font-display text-[1.15rem] leading-tight">University of Tehran</p>
+        <p class="text-[13px] text-[var(--fg-muted)]">MSc Algorithms and Computations</p>
+        <p class="mt-3 font-display text-[1.15rem] leading-tight">Sharif University of Technology</p>
+        <p class="text-[13px] text-[var(--fg-muted)]">BSc Computer Engineering</p>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="card third contact" data-reveal style="transition-delay:160ms">
+        <p class="eyebrow">contact</p>
+        <a href={`mailto:${site.author.email}`} class="font-display hello">
+          Say hello <span aria-hidden="true">→</span>
+        </a>
+        <p class="mt-auto pt-4 flex flex-wrap gap-x-5 gap-y-2">
+          {
+            links.map((l) => (
+              <a
+                href={l.href}
+                target="_blank"
+                rel="noreferrer noopener"
+                class="text-sm text-[var(--fg-muted)] underline decoration-dotted underline-offset-4 hover:text-[var(--accent)] transition-colors"
+              >{l.label}</a>
+            ))
+          }
+        </p>
+      </section>
+    </main>
+  </Container>
+
+  <Footer />
 </BaseLayout>
+
+<script is:inline>
+  document.getElementById("theme-toggle").addEventListener("click", function () {
+    var dark = document.documentElement.classList.toggle("dark");
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch (_) {}
+    window.dispatchEvent(new Event("themechange"));
+  });
+
+  /* Event counter on the pipeline card: decoration, counts while you watch. */
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var ticker = document.getElementById("ticker");
+    var events = 0;
+    setInterval(function () {
+      events += 180 + Math.floor(Math.random() * 640);
+      ticker.textContent = events.toLocaleString("en-US");
+    }, 450);
+  }
+
+  /* Cursor spotlight: each card lights up where the pointer is. */
+  document.querySelectorAll(".card").forEach(function (card) {
+    card.addEventListener("pointermove", function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", e.clientX - r.left + "px");
+      card.style.setProperty("--my", e.clientY - r.top + "px");
+    });
+  });
+</script>
+
+<style>
+  .logo {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.6rem;
+    background: var(--pop);
+    color: var(--pop-ink);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  /* ---- grid ---- */
+  .bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.875rem;
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+  @media (min-width: 900px) {
+    .bento {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .intro {
+      grid-column: span 7;
+      grid-row: span 2;
+    }
+    .years,
+    .latest,
+    .numbers {
+      grid-column: span 5;
+    }
+    .flow {
+      grid-column: span 12;
+    }
+    .career {
+      grid-column: span 7;
+    }
+    .third {
+      grid-column: span 4;
+    }
+  }
+
+  /* ---- cards ---- */
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    border: 1px solid var(--rule);
+    background: var(--bg-elevated);
+    color: var(--fg);
+  }
+  .card:hover {
+    border-color: var(--rule-strong);
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      26rem circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--c, var(--accent)) 13%, transparent),
+      transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 300ms;
+    pointer-events: none;
+  }
+  .card:hover::before {
+    opacity: 1;
+  }
+  @media (min-width: 900px) {
+    .card {
+      padding: 1.75rem;
+    }
+    .intro {
+      padding: 2.5rem;
+    }
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--fg-subtle);
+  }
+
+  /* ---- intro ---- */
+  .pill {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    background: var(--bg-soft);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--fg-muted);
+  }
+  .headline {
+    margin-top: 1.75rem;
+    font-size: clamp(2.5rem, 6.2vw, 4.5rem);
+    line-height: 1.04;
+  }
+  .mark {
+    display: inline-block;
+    padding: 0 0.18em 0.04em;
+    border-radius: 0.2em;
+    background: var(--pop);
+    color: var(--pop-ink);
+    transform: rotate(-1.5deg);
+  }
+  .mark-outline {
+    background: transparent;
+    color: var(--fg);
+    box-shadow: inset 0 0 0 2px var(--stage-agent);
+    transform: rotate(1deg);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.7rem 1.25rem;
+    border-radius: 999px;
+    border: 1px solid var(--rule-strong);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--fg);
+    transition:
+      border-color 200ms,
+      transform 200ms;
+  }
+  .btn:hover {
+    border-color: var(--fg);
+    transform: translateY(-2px);
+  }
+  .btn-pop {
+    border-color: var(--pop);
+    background: var(--pop);
+    color: var(--pop-ink);
+  }
+  .btn-pop:hover {
+    border-color: var(--pop);
+  }
+
+  /* ---- lime card ---- */
+  .pop {
+    border-color: var(--pop);
+    background: var(--pop);
+    color: var(--pop-ink);
+    justify-content: space-between;
+  }
+  .pop:hover {
+    border-color: var(--pop);
+  }
+  .pop::before {
+    display: none;
+  }
+  .big {
+    font-size: clamp(4rem, 9vw, 6rem);
+    line-height: 0.85;
+  }
+
+  .bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.375rem;
+    width: 46%;
+    height: 4.5rem;
+  }
+  .bars span {
+    flex: 1;
+    height: calc(28% + var(--i) * 12%);
+    border-radius: 0.3rem;
+    background: var(--pop-ink);
+    transform-origin: bottom;
+    animation: grow 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i) * 90ms + 400ms);
+  }
+  @keyframes grow {
+    from { transform: scaleY(0); }
+  }
+
+  /* ---- chat loop ---- */
+  .chat {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 1.25rem;
+  }
+  .bubble {
+    max-width: 85%;
+    padding: 0.5rem 0.8rem;
+    border-radius: 1rem;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+  .in {
+    justify-self: start;
+    border-bottom-left-radius: 0.3rem;
+    background: var(--bg-soft);
+    color: var(--fg);
+    animation: chat-in 9s infinite;
+  }
+  .out {
+    display: grid;
+    justify-items: end;
+  }
+  .out .bubble {
+    grid-area: 1 / 1;
+    border-bottom-right-radius: 0.3rem;
+    background: var(--pop);
+    color: var(--pop-ink);
+    font-weight: 500;
+  }
+  .typing {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+    animation: chat-typing 9s infinite;
+  }
+  .typing i {
+    width: 0.3rem;
+    height: 0.3rem;
+    border-radius: 50%;
+    background: currentColor;
+    animation: bounce 900ms infinite;
+  }
+  .typing i:nth-child(2) { animation-delay: 150ms; }
+  .typing i:nth-child(3) { animation-delay: 300ms; }
+  .reply {
+    animation: chat-reply 9s infinite;
+  }
+  @keyframes chat-in {
+    0% { opacity: 0; transform: translateY(6px); }
+    6%, 92% { opacity: 1; transform: none; }
+    100% { opacity: 0; }
+  }
+  @keyframes chat-typing {
+    0%, 16% { opacity: 0; }
+    20%, 42% { opacity: 1; }
+    46%, 100% { opacity: 0; }
+  }
+  @keyframes chat-reply {
+    0%, 44% { opacity: 0; transform: translateY(6px); }
+    50%, 92% { opacity: 1; transform: none; }
+    100% { opacity: 0; }
+  }
+  @keyframes bounce {
+    0%, 60%, 100% { transform: none; }
+    30% { transform: translateY(-3px); }
+  }
+
+  /* dotted grid fading out of the intro card's corner */
+  .intro::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--rule-strong) 1px, transparent 1px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse at 100% 0%, #000, transparent 60%);
+    mask-image: radial-gradient(ellipse at 100% 0%, #000, transparent 60%);
+    pointer-events: none;
+  }
+  .intro > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bars span,
+    .in,
+    .reply {
+      animation: none;
+    }
+    .typing {
+      display: none;
+    }
+  }
+
+  /* ---- pipeline ---- */
+  .flow-scroll {
+    overflow-x: auto;
+    margin: 0 -0.5rem;
+  }
+  .flow-inner {
+    min-width: 40rem;
+  }
+
+  /* ---- career ---- */
+  .career li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .career li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .career li:last-child {
+    padding-bottom: 0;
+  }
+  .chip {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 0.2rem;
+    background: var(--c);
+    transition: transform 250ms;
+  }
+  .career li:hover .chip {
+    transform: rotate(45deg) scale(1.3);
+  }
+
+  /* ---- result tiles ---- */
+  .tint {
+    padding: 1.25rem;
+    border-color: color-mix(in srgb, var(--c) 28%, var(--rule));
+    background: color-mix(in srgb, var(--c) 9%, var(--bg-elevated));
+  }
+  .tint:hover {
+    border-color: color-mix(in srgb, var(--c) 60%, var(--rule));
+  }
+  .value {
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    line-height: 1;
+    color: var(--c);
+  }
+
+  /* ---- contact ---- */
+  .hello {
+    margin-top: 1rem;
+    font-size: 2rem;
+    line-height: 1.05;
+    color: var(--fg);
+    transition: color 200ms;
+  }
+  .hello span {
+    display: inline-block;
+    transition: transform 200ms;
+  }
+  .hello:hover {
+    color: var(--accent);
+  }
+  .hello:hover span {
+    transform: translateX(6px);
+  }
+</style>

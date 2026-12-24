@@ -7,7 +7,7 @@ export const site = {
   url: "https://mostafaghadimi.github.io",
   title: "Mostafa Ghadimi — Senior Data & AI Engineer",
   description:
-    "Senior Data & AI Engineer (6+ yrs). Building large-scale data platforms (Kafka, dbt, ClickHouse, Airflow) and production LLM/agentic systems (LangChain, LangGraph).",
+    "Senior Data & AI Engineer (7+ yrs). Building large-scale data platforms (Kafka, dbt, ClickHouse, Airflow) and production LLM/agentic systems (LangChain, LangGraph).",
   keywords: [
     "Mostafa Ghadimi",
     "Data Engineer",

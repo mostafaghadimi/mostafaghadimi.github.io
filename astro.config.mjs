@@ -37,9 +37,9 @@ export default defineConfig({
         name: "Mostafa Ghadimi — Senior Data & AI Engineer",
         short_name: "Mostafa G.",
         description:
-          "Senior Data & AI Engineer (6+ yrs). Building large-scale data platforms and production LLM/agentic systems.",
-        theme_color: "#cc5500",
-        background_color: "#f7f3ed",
+          "Senior Data & AI Engineer (7+ yrs). Building large-scale data platforms and production LLM/agentic systems.",
+        theme_color: "#0a0c10",
+        background_color: "#0a0c10",
         display: "standalone",
         orientation: "portrait",
         scope: "/",
