@@ -8,21 +8,46 @@ import { site } from "~/data/site";
 
 /* The whole page is a summary: the full detail lives in resume.pdf. */
 const career = [
-  { years: "now", company: "Databurst", role: "Building the agentic data platform", stage: "now" },
-  { years: "2025 — 26", company: "Vendoroo", role: "Senior AI Engineer", stage: "agent" },
-  { years: "2024 — 25", company: "SnappPay", role: "Data Engineering Tech Specialist", stage: "serve" },
-  { years: "2024 — 25", company: "IRITCO", role: "Senior Data Consultant", stage: "store" },
-  { years: "2023 — 24", company: "Mofid Securities", role: "Data Architect", stage: "source" },
-  { years: "2023 — 24", company: "Offerland", role: "Cloud Engineer", stage: "sink" },
-  { years: "2021 — 23", company: "Digikala", role: "Senior Data Engineer", stage: "stream" },
-];
-
-const numbers = [
-  { value: "10×", label: "faster OLAP on billions of rows", where: "Digikala", stage: "store" },
-  { value: "−40%", label: "off the AWS bill", where: "Offerland", stage: "sink" },
-  { value: "1,000+", label: "property managers served", where: "Vendoroo", stage: "agent" },
-  { value: "1 cmd", label: "to provision a cluster, was days", where: "SnappPay", stage: "stream" },
-];
+  {
+    company: "Databurst", role: "Building the agentic data platform", stage: "now", start: "2026-06", end: null,
+    did: "An agentic data platform that connects a company's data sources and answers business questions in plain language, with every figure traceable to its source.",
+    metric: "49", unit: "data sources supported",
+  },
+  {
+    company: "Vendoroo", role: "Senior AI Engineer", stage: "agent", start: "2025-11", end: "2026-05",
+    did: "Developed and operated the production LangGraph agent that triages tenant maintenance requests for 1,000+ property managers.",
+    metric: "3×", unit: "monthly agent volume in six months",
+  },
+  {
+    company: "SnappPay", role: "Data Engineering Tech Specialist", stage: "serve", start: "2024-06", end: "2025-10",
+    did: "Promoted to Tech Specialist within five months. Led data-team hiring and built the dbt, CI/CD and cluster-automation foundations on ClickHouse and Airflow.",
+    metric: "20+", unit: "technical interviews led",
+  },
+  {
+    company: "IRITCO", role: "Senior Data Consultant", stage: "store", start: "2024-05", end: "2025-04",
+    did: "Led a team of five engineers delivering a greenfield national aid-distribution analytics platform on ClickHouse, replacing a legacy Oracle reporting stack.",
+    metric: "5", unit: "engineers led",
+  },
+  {
+    company: "Mofid Securities", role: "Data Architect", stage: "source", start: "2023-03", end: "2024-05",
+    did: "Designed and built the brokerage's first analytics data platform, including an automated SQL Server to ClickHouse migration on bare-metal Kubernetes.",
+    metric: "Millions", unit: "of investor accounts served",
+  },
+  {
+    company: "Offerland", role: "Cloud Engineer", stage: "sink", start: "2023-04", end: "2024-11",
+    did: "Migrated production to AWS ECS, delivered the observability stack and reduced cloud spend with no service impact.",
+    metric: "−40%", unit: "AWS spend",
+  },
+  {
+    company: "Digikala", role: "Senior Data Engineer", stage: "stream", start: "2021-01", end: "2023-04",
+    did: "Co-built Backbone, the internal platform running 15+ data-science services, and introduced Apache Pinot for clickstream and order analytics.",
+    metric: "10×", unit: "faster queries on billions of rows",
+  },
+].map((c) => ({
+  ...c,
+  year: c.start.slice(0, 4),
+  period: c.end ? `${c.start.slice(0, 4)} — ${c.end.slice(2, 4)}` : `${c.start.slice(0, 4)} — now`,
+}));
 
 const stack = [
   "Kafka",
@@ -140,41 +165,40 @@ const links = [
         </div>
       </section>
 
-      <!-- Career -->
+      <!-- Career: expanding panels, one per role -->
       <section class="card career" data-reveal>
-        <p class="eyebrow">the path so far</p>
-        <ol class="mt-4">
+        <div class="flex items-baseline justify-between gap-4">
+          <p class="eyebrow">the path so far</p>
+          <p class="eyebrow">{career.length} stops · hover or tap</p>
+        </div>
+        <ol class="panels">
           {
-            career.map((c) => (
-              <li>
-                <span class="chip" style={`--c: var(--stage-${c.stage}, var(--pop))`} aria-hidden="true" />
-                <span class="min-w-0">
-                  <span class="block font-display text-[1.15rem] leading-tight">{c.company}</span>
-                  <span class="block text-[13px] text-[var(--fg-muted)] truncate">{c.role}</span>
-                </span>
-                <span class="font-mono text-[11px] text-[var(--fg-subtle)] tabular-nums whitespace-nowrap">{c.years}</span>
+            career.map((c, i) => (
+              <li class={i === 0 ? "is-active" : undefined} style={`--c: var(--stage-${c.stage}, var(--accent))`}>
+                <button type="button" class="panel" aria-expanded={i === 0 ? "true" : "false"}>
+                  <span class="closed" aria-hidden="true">
+                    <span class="chip"></span>
+                    <span class="closed-name font-display">{c.company}</span>
+                    <span class="closed-year">'{c.year.slice(2)}</span>
+                  </span>
+                  <span class="open">
+                    <span class="timer"></span>
+                    <span class="wm font-display" aria-hidden="true">{c.year}</span>
+                    <span class="period">{c.period}</span>
+                    <span class="co font-display">{c.company}</span>
+                    <span class="role">{c.role}</span>
+                    <span class="did">{c.did}</span>
+                    <span class="result">
+                      <span class="result-value font-display">{c.metric}</span>
+                      <span class="result-unit">{c.unit}</span>
+                    </span>
+                  </span>
+                </button>
               </li>
             ))
           }
         </ol>
       </section>
-
-      <!-- Four results -->
-      <div class="numbers">
-        {
-          numbers.map((n, i) => (
-            <section
-              class="card tint"
-              style={`--c: var(--stage-${n.stage}); transition-delay:${i * 70}ms`}
-              data-reveal
-            >
-              <p class="font-display value">{n.value}</p>
-              <p class="mt-2 text-[13px] text-[var(--fg-muted)] leading-snug">{n.label}</p>
-              <p class="mt-auto pt-3 font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--fg-subtle)]">{n.where}</p>
-            </section>
-          ))
-        }
-      </div>
 
       <!-- Stack -->
       <section class="card third" data-reveal>
@@ -237,6 +261,44 @@ const links = [
     }, 450);
   }
 
+  /* Career panels: hover, focus or tap opens one; otherwise they cycle. */
+  (function () {
+    var wrap = document.querySelector(".panels");
+    var items = Array.prototype.slice.call(wrap.children);
+    var current = 0;
+    var timer;
+    function open(n) {
+      current = n;
+      items.forEach(function (li, k) {
+        li.classList.toggle("is-active", k === n);
+        li.firstElementChild.setAttribute("aria-expanded", String(k === n));
+      });
+    }
+    function stop() {
+      clearInterval(timer);
+      wrap.classList.remove("is-auto");
+    }
+    function start() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      stop();
+      wrap.classList.add("is-auto");
+      timer = setInterval(function () {
+        open((current + 1) % items.length);
+      }, 4000);
+    }
+    items.forEach(function (li, k) {
+      ["pointerenter", "focusin", "click"].forEach(function (ev) {
+        li.addEventListener(ev, function () {
+          open(k);
+        });
+      });
+    });
+    wrap.addEventListener("pointerenter", stop);
+    wrap.addEventListener("focusin", stop);
+    wrap.addEventListener("pointerleave", start);
+    start();
+  })();
+
   /* Cursor spotlight: each card lights up where the pointer is. */
   document.querySelectorAll(".card").forEach(function (card) {
     card.addEventListener("pointermove", function (e) {
@@ -267,11 +329,6 @@ const links = [
     grid-template-columns: minmax(0, 1fr);
     gap: 0.875rem;
   }
-  .numbers {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.875rem;
-  }
   @media (min-width: 900px) {
     .bento {
       grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -281,15 +338,14 @@ const links = [
       grid-row: span 2;
     }
     .years,
-    .latest,
-    .numbers {
+    .latest {
       grid-column: span 5;
     }
     .flow {
       grid-column: span 12;
     }
     .career {
-      grid-column: span 7;
+      grid-column: span 12;
     }
     .third {
       grid-column: span 4;
@@ -547,46 +603,205 @@ const links = [
     min-width: 40rem;
   }
 
-  /* ---- career ---- */
-  .career li {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.875rem;
-    padding: 0.7rem 0;
-    border-top: 1px solid var(--rule);
+  /* ---- career panels ---- */
+  .panels {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 42rem;
+    margin-top: 1rem;
   }
-  .career li:first-child {
-    border-top: 0;
-    padding-top: 0;
+  .panels li {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    transition: flex-grow 700ms cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .career li:last-child {
-    padding-bottom: 0;
+  .panels li.is-active {
+    flex-grow: 7;
   }
-  .chip {
-    width: 0.625rem;
-    height: 0.625rem;
-    border-radius: 0.2rem;
-    background: var(--c);
-    transition: transform 250ms;
+  .panel {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 1.1rem;
+    border: 1px solid color-mix(in srgb, var(--c) 30%, var(--rule));
+    background: color-mix(in srgb, var(--c) 10%, var(--bg-elevated));
+    color: var(--fg);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color 400ms,
+      border-color 400ms;
   }
-  .career li:hover .chip {
-    transform: rotate(45deg) scale(1.3);
+  .panels li:not(.is-active) .panel:hover {
+    background: color-mix(in srgb, var(--c) 18%, var(--bg-elevated));
+  }
+  .is-active .panel {
+    border-color: color-mix(in srgb, var(--c) 75%, var(--rule));
+    background: linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--c) 26%, var(--bg-elevated)),
+      color-mix(in srgb, var(--c) 7%, var(--bg-elevated))
+    );
   }
 
-  /* ---- result tiles ---- */
-  .tint {
-    padding: 1.25rem;
-    border-color: color-mix(in srgb, var(--c) 28%, var(--rule));
-    background: color-mix(in srgb, var(--c) 9%, var(--bg-elevated));
+  .closed,
+  .open {
+    position: absolute;
+    inset: 0;
+    display: flex;
   }
-  .tint:hover {
-    border-color: color-mix(in srgb, var(--c) 60%, var(--rule));
+  .closed {
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0 1rem;
+    transition: opacity 300ms 200ms;
   }
-  .value {
-    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  .is-active .closed {
+    opacity: 0;
+    transition-delay: 0ms;
+  }
+  .chip {
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 0.2rem;
+    background: var(--c);
+  }
+  .closed-name {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+  .closed-year {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--fg-subtle);
+  }
+
+  .open {
+    flex-direction: column;
+    padding: 1.1rem 1.25rem;
+    opacity: 0;
+    transition: opacity 200ms;
+  }
+  .is-active .open {
+    opacity: 1;
+    transition: opacity 500ms 250ms;
+  }
+  .open > span {
+    display: block;
+    position: relative;
+  }
+  .timer {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--c);
+  }
+  .is-auto .is-active .timer {
+    animation: timer 4s linear;
+  }
+  @keyframes timer {
+    to { width: 100%; }
+  }
+  .wm {
+    position: absolute !important;
+    right: 0.5rem;
+    bottom: -0.16em;
+    font-size: 8rem;
     line-height: 1;
     color: var(--c);
+    opacity: 0.1;
+    pointer-events: none;
+  }
+  .period {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    color: var(--fg-muted);
+  }
+  .co {
+    margin-top: 0.5rem;
+    font-size: 1.9rem;
+    line-height: 1.05;
+  }
+  .role {
+    margin-top: 0.3rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--c);
+  }
+  .did {
+    margin-top: 0.6rem;
+    max-width: 26rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--fg-muted);
+  }
+  .result {
+    margin-top: auto;
+  }
+  .result-value {
+    display: block;
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--c);
+    white-space: nowrap;
+  }
+  .result-unit {
+    display: block;
+    margin-top: 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--fg-muted);
+  }
+
+  @media (min-width: 768px) {
+    .panels {
+      flex-direction: row;
+      height: 24rem;
+    }
+    .closed {
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0;
+      padding: 1.1rem 0;
+    }
+    .closed-name {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 1.15rem;
+    }
+    .closed-year {
+      margin-left: 0;
+    }
+    .open {
+      min-width: 22rem;
+      padding: 1.5rem 1.6rem;
+    }
+    .co {
+      font-size: 2.6rem;
+    }
+    .result-value {
+      font-size: 4rem;
+    }
+    .wm {
+      font-size: 13rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panels li {
+      transition: none;
+    }
   }
 
   /* ---- contact ---- */
