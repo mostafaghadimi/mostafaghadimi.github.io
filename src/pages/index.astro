@@ -9,37 +9,37 @@ import { site } from "~/data/site";
 /* The whole page is a summary: the full detail lives in resume.pdf. */
 const career = [
   {
-    company: "Databurst", role: "Building the agentic data platform", stage: "now", start: "2026-06", end: null,
+    company: "Databurst", role: "Building the agentic data platform", logo: "/logos/databurst.png", brand: "#451a86", bare: true, start: "2026-06", end: null,
     did: "An agentic data platform that connects a company's data sources and answers business questions in plain language, with every figure traceable to its source.",
     metric: "49", unit: "data sources supported",
   },
   {
-    company: "Vendoroo", role: "Senior AI Engineer", stage: "agent", start: "2025-11", end: "2026-05",
+    company: "Vendoroo", role: "Senior AI Engineer", logo: "/logos/vendoroo.svg", brand: "#28291e", bare: true, start: "2025-11", end: "2026-05",
     did: "Developed and operated the production LangGraph agent that triages tenant maintenance requests for 1,000+ property managers.",
     metric: "3×", unit: "monthly agent volume in six months",
   },
   {
-    company: "SnappPay", role: "Data Engineering Tech Specialist", stage: "serve", start: "2024-06", end: "2025-10",
+    company: "SnappPay", role: "Data Engineering Tech Specialist", logo: "/logos/snapppay.svg", brand: "#007dfa", start: "2024-06", end: "2025-10",
     did: "Promoted to Tech Specialist within five months. Led data-team hiring and built the dbt, CI/CD and cluster-automation foundations on ClickHouse and Airflow.",
     metric: "20+", unit: "technical interviews led",
   },
   {
-    company: "IRITCO", role: "Senior Data Consultant", stage: "store", start: "2024-05", end: "2025-04",
+    company: "IRITCO", role: "Senior Data Consultant", logo: "/logos/iritco.png", brand: "#1b2f80", start: "2024-05", end: "2025-04",
     did: "Led a team of five engineers delivering a greenfield national aid-distribution analytics platform on ClickHouse, replacing a legacy Oracle reporting stack.",
     metric: "5", unit: "engineers led",
   },
   {
-    company: "Mofid Securities", role: "Data Architect", stage: "source", start: "2023-03", end: "2024-05",
+    company: "Mofid Securities", role: "Data Architect", logo: "/logos/mofid.svg", brand: "#00aaaa", start: "2023-03", end: "2024-05",
     did: "Designed and built the brokerage's first analytics data platform, including an automated SQL Server to ClickHouse migration on bare-metal Kubernetes.",
     metric: "Millions", unit: "of investor accounts served",
   },
   {
-    company: "Offerland", role: "Cloud Engineer", stage: "sink", start: "2023-04", end: "2024-11",
+    company: "Offerland", role: "Cloud Engineer", logo: "/logos/offerland.svg", brand: "#0642ff", tile: "#0642ff", start: "2023-04", end: "2024-11",
     did: "Migrated production to AWS ECS, delivered the observability stack and reduced cloud spend with no service impact.",
     metric: "−40%", unit: "AWS spend",
   },
   {
-    company: "Digikala", role: "Senior Data Engineer", stage: "stream", start: "2021-01", end: "2023-04",
+    company: "Digikala", role: "Senior Data Engineer", logo: "/logos/digikala.svg", brand: "#ee384e", start: "2021-01", end: "2023-04",
     did: "Co-built Backbone, the internal platform running 15+ data-science services, and introduced Apache Pinot for clickstream and order analytics.",
     metric: "10×", unit: "faster queries on billions of rows",
   },
@@ -48,6 +48,11 @@ const career = [
   year: c.start.slice(0, 4),
   period: c.end ? `${c.start.slice(0, 4)} — ${c.end.slice(2, 4)}` : `${c.start.slice(0, 4)} — now`,
 }));
+
+const schools = [
+  { name: "University of Tehran", degree: "MSc Algorithms and Computations", logo: "/logos/tehran.svg" },
+  { name: "Sharif University of Technology", degree: "BSc Computer Engineering", logo: "/logos/sharif.svg" },
+];
 
 const stack = [
   "Kafka",
@@ -174,16 +179,21 @@ const links = [
         <ol class="panels">
           {
             career.map((c, i) => (
-              <li class={i === 0 ? "is-active" : undefined} style={`--c: var(--stage-${c.stage}, var(--accent))`}>
+              <li class={i === 0 ? "is-active" : undefined} style={`--brand:${c.brand}`}>
                 <button type="button" class="panel" aria-expanded={i === 0 ? "true" : "false"}>
                   <span class="closed" aria-hidden="true">
-                    <span class="chip"></span>
+                    <span class:list={["logo-tile", { bare: c.bare }]} style={c.tile ? `background:${c.tile}` : undefined}>
+                      <img src={c.logo} alt="" loading="lazy" />
+                    </span>
                     <span class="closed-name font-display">{c.company}</span>
                     <span class="closed-year">'{c.year.slice(2)}</span>
                   </span>
                   <span class="open">
                     <span class="timer"></span>
                     <span class="wm font-display" aria-hidden="true">{c.year}</span>
+                    <span class:list={["logo-tile", "logo-open", { bare: c.bare }]} style={c.tile ? `background:${c.tile}` : undefined}>
+                      <img src={c.logo} alt={`${c.company} logo`} loading="lazy" />
+                    </span>
                     <span class="period">{c.period}</span>
                     <span class="co font-display">{c.company}</span>
                     <span class="role">{c.role}</span>
@@ -211,10 +221,21 @@ const links = [
       <!-- Education -->
       <section class="card third" data-reveal style="transition-delay:80ms">
         <p class="eyebrow">education</p>
-        <p class="mt-4 font-display text-[1.15rem] leading-tight">University of Tehran</p>
-        <p class="text-[13px] text-[var(--fg-muted)]">MSc Algorithms and Computations</p>
-        <p class="mt-3 font-display text-[1.15rem] leading-tight">Sharif University of Technology</p>
-        <p class="text-[13px] text-[var(--fg-muted)]">BSc Computer Engineering</p>
+        <ul class="mt-4 grid gap-4">
+          {
+            schools.map((u) => (
+              <li class="flex items-center gap-3.5">
+                <span class="logo-tile school-logo">
+                  <img src={u.logo} alt={`${u.name} logo`} loading="lazy" />
+                </span>
+                <span class="min-w-0">
+                  <span class="block font-display text-[1.1rem] leading-tight">{u.name}</span>
+                  <span class="block mt-0.5 text-[13px] text-[var(--fg-muted)]">{u.degree}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
       </section>
 
       <!-- Contact -->
@@ -373,7 +394,7 @@ const links = [
     inset: 0;
     background: radial-gradient(
       26rem circle at var(--mx, 50%) var(--my, 50%),
-      color-mix(in srgb, var(--c, var(--accent)) 13%, transparent),
+      color-mix(in srgb, var(--c, var(--fg)) 6%, transparent),
       transparent 60%
     );
     opacity: 0;
@@ -612,6 +633,9 @@ const links = [
     margin-top: 1rem;
   }
   .panels li {
+    --c: var(--brand);
+    /* brand colour pulled toward the text colour so it stays readable */
+    --t: color-mix(in srgb, var(--c) 62%, var(--fg));
     flex: 1 1 0;
     min-width: 0;
     min-height: 0;
@@ -664,12 +688,45 @@ const links = [
     opacity: 0;
     transition-delay: 0ms;
   }
-  .chip {
+  :global(.dark) .panels li {
+    --c: color-mix(in srgb, var(--brand) 72%, #fff);
+  }
+
+  /* logos sit on a white tile so they read the same in both themes */
+  .logo-tile {
+    --h: 1.75rem;
+    --p: 0.25rem;
     flex: none;
-    width: 0.6rem;
-    height: 0.6rem;
-    border-radius: 0.2rem;
-    background: var(--c);
+    display: grid;
+    place-items: center;
+    width: var(--h);
+    height: var(--h);
+    border-radius: 0.5rem;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06);
+  }
+  .logo-tile img {
+    width: calc(var(--h) - 2 * var(--p));
+    height: calc(var(--h) - 2 * var(--p));
+    object-fit: contain;
+  }
+  .logo-tile.bare {
+    --p: 0rem;
+    background: none;
+    box-shadow: none;
+  }
+  .logo-open {
+    --h: 2.5rem;
+    position: absolute !important;
+    top: 1rem;
+    right: 1.1rem;
+    --p: 0.4rem;
+    display: grid !important;
+  }
+  .school-logo {
+    --h: 3rem;
+    --p: 0.3rem;
+    border-radius: 0.75rem;
   }
   .closed-name {
     font-size: 1rem;
@@ -735,7 +792,7 @@ const links = [
     margin-top: 0.3rem;
     font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--c);
+    color: var(--t);
   }
   .did {
     margin-top: 0.6rem;
@@ -751,7 +808,7 @@ const links = [
     display: block;
     font-size: 2.6rem;
     line-height: 1;
-    color: var(--c);
+    color: var(--t);
     white-space: nowrap;
   }
   .result-unit {
@@ -774,6 +831,14 @@ const links = [
       justify-content: space-between;
       gap: 0;
       padding: 1.1rem 0;
+    }
+    .closed .logo-tile {
+      --h: 2.25rem;
+    }
+    .logo-open {
+      --h: 3.25rem;
+      top: 1.4rem;
+      right: 1.5rem;
     }
     .closed-name {
       writing-mode: vertical-rl;
